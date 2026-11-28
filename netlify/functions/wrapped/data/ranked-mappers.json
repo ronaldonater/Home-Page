@@ -1,24 +1,24 @@
 {
   "year": 2026,
-  "totalSets": 6391,
+  "totalSets": 6410,
   "modes": {
     "osu": {
       "genres": [
         {
           "id": 4,
-          "count": 626
+          "count": 628
         },
         {
           "id": 2,
-          "count": 247
+          "count": 249
         },
         {
           "id": 5,
-          "count": 810
+          "count": 813
         },
         {
           "id": 10,
-          "count": 800
+          "count": 803
         },
         {
           "id": 3,
@@ -53,7 +53,7 @@
           "count": 22
         }
       ],
-      "totalSets": 3086,
+      "totalSets": 3096,
       "totalMappers": 1078,
       "top": [
         {
@@ -111,8 +111,8 @@
           "rank": 9
         },
         {
-          "userId": 10589721,
-          "username": "Frutiger_",
+          "userId": 2800253,
+          "username": "fnayR",
           "count": 16,
           "rank": 10
         }
@@ -122,11 +122,11 @@
       "genres": [
         {
           "id": 10,
-          "count": 642
+          "count": 645
         },
         {
           "id": 5,
-          "count": 355
+          "count": 356
         },
         {
           "id": 11,
@@ -134,7 +134,7 @@
         },
         {
           "id": 4,
-          "count": 256
+          "count": 257
         },
         {
           "id": 3,
@@ -169,8 +169,8 @@
           "count": 9
         }
       ],
-      "totalSets": 1642,
-      "totalMappers": 323,
+      "totalSets": 1647,
+      "totalMappers": 325,
       "top": [
         {
           "userId": 35619347,
@@ -354,19 +354,19 @@
       "genres": [
         {
           "id": 2,
-          "count": 116
+          "count": 117
         },
         {
           "id": 10,
-          "count": 607
+          "count": 609
         },
         {
           "id": 5,
-          "count": 206
+          "count": 207
         },
         {
           "id": 11,
-          "count": 36
+          "count": 37
         },
         {
           "id": 3,
@@ -401,7 +401,7 @@
           "count": 7
         }
       ],
-      "totalSets": 1221,
+      "totalSets": 1226,
       "totalMappers": 430,
       "top": [
         {
@@ -425,8 +425,8 @@
         {
           "userId": 6185083,
           "username": "menphiss",
-          "count": 18,
-          "rank": 4
+          "count": 19,
+          "rank": 3
         },
         {
           "userId": 29645291,
@@ -453,21 +453,21 @@
           "rank": 7
         },
         {
-          "userId": 11420336,
-          "username": "Savageeeee",
+          "userId": 34587251,
+          "username": "-Enma-",
           "count": 15,
           "rank": 9
         },
         {
-          "userId": 34587251,
-          "username": "-Enma-",
-          "count": 14,
-          "rank": 10
+          "userId": 11420336,
+          "username": "Savageeeee",
+          "count": 15,
+          "rank": 9
         }
       ]
     }
   },
-  "updatedAt": "2026-11-27T18:19:55.766Z",
+  "updatedAt": "2026-11-28T17:01:08.220Z",
   "source": "osu!",
   "sourceUrl": "https://osu.ppy.sh/beatmapsets?q=ranked%3E%3D2026-01-01%20ranked%3C2027-01-01&s=ranked",
   "coverage": "Currently ranked mapsets with a 2026 ranked date (UTC). Each unique set counts once for its host in each native gamemode it contains. Guest difficulties are not separate set credits."
