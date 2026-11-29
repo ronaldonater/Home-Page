@@ -1,12 +1,12 @@
 {
   "year": 2026,
-  "totalSets": 6419,
+  "totalSets": 6429,
   "modes": {
     "osu": {
       "genres": [
         {
           "id": 4,
-          "count": 628
+          "count": 630
         },
         {
           "id": 2,
@@ -18,7 +18,7 @@
         },
         {
           "id": 10,
-          "count": 803
+          "count": 804
         },
         {
           "id": 3,
@@ -53,7 +53,7 @@
           "count": 22
         }
       ],
-      "totalSets": 3100,
+      "totalSets": 3103,
       "totalMappers": 1078,
       "top": [
         {
@@ -122,19 +122,19 @@
       "genres": [
         {
           "id": 10,
-          "count": 650
+          "count": 651
         },
         {
           "id": 5,
-          "count": 356
+          "count": 357
         },
         {
           "id": 11,
-          "count": 110
+          "count": 111
         },
         {
           "id": 4,
-          "count": 257
+          "count": 258
         },
         {
           "id": 3,
@@ -169,7 +169,7 @@
           "count": 9
         }
       ],
-      "totalSets": 1652,
+      "totalSets": 1656,
       "totalMappers": 325,
       "top": [
         {
@@ -205,7 +205,7 @@
         {
           "userId": 14947043,
           "username": "hz404",
-          "count": 43,
+          "count": 44,
           "rank": 6
         },
         {
@@ -254,7 +254,7 @@
         },
         {
           "id": 10,
-          "count": 208
+          "count": 209
         },
         {
           "id": 13,
@@ -285,7 +285,7 @@
           "count": 3
         }
       ],
-      "totalSets": 605,
+      "totalSets": 606,
       "totalMappers": 155,
       "top": [
         {
@@ -358,7 +358,7 @@
         },
         {
           "id": 10,
-          "count": 609
+          "count": 611
         },
         {
           "id": 5,
@@ -401,7 +401,7 @@
           "count": 7
         }
       ],
-      "totalSets": 1226,
+      "totalSets": 1228,
       "totalMappers": 430,
       "top": [
         {
@@ -467,7 +467,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-29T05:31:04.808Z",
+  "updatedAt": "2026-11-29T17:30:16.169Z",
   "source": "osu!",
   "sourceUrl": "https://osu.ppy.sh/beatmapsets?q=ranked%3E%3D2026-01-01%20ranked%3C2027-01-01&s=ranked",
   "coverage": "Currently ranked mapsets with a 2026 ranked date (UTC). Each unique set counts once for its host in each native gamemode it contains. Guest difficulties are not separate set credits."
