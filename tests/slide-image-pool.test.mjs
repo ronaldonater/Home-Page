@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSlideImagePool} from '../src/slide-image-pool.js';
+import {createSlideImagePool} from '../osu-wrapped/src/slide-image-pool.js';
 test('nearby image preload deduplicates URLs, bounds concurrent work, and waits for decoding',async()=>{
  const images=[];let decodeDone;
  class FakeImage {constructor(){images.push(this);}decode(){return new Promise(resolve=>decodeDone=resolve);}}
