@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "totalSets": 6410,
+  "totalSets": 6419,
   "modes": {
     "osu": {
       "genres": [
@@ -14,7 +14,7 @@
         },
         {
           "id": 5,
-          "count": 813
+          "count": 814
         },
         {
           "id": 10,
@@ -22,7 +22,7 @@
         },
         {
           "id": 3,
-          "count": 226
+          "count": 229
         },
         {
           "id": 11,
@@ -53,7 +53,7 @@
           "count": 22
         }
       ],
-      "totalSets": 3096,
+      "totalSets": 3100,
       "totalMappers": 1078,
       "top": [
         {
@@ -63,22 +63,22 @@
           "rank": 1
         },
         {
+          "userId": 4452992,
+          "username": "Sotarks",
+          "count": 27,
+          "rank": 2
+        },
+        {
           "userId": 6055351,
           "username": "gazimal",
           "count": 26,
-          "rank": 2
+          "rank": 3
         },
         {
           "userId": 1249323,
           "username": "Hinsvar",
           "count": 26,
-          "rank": 2
-        },
-        {
-          "userId": 4452992,
-          "username": "Sotarks",
-          "count": 26,
-          "rank": 2
+          "rank": 3
         },
         {
           "userId": 33599,
@@ -122,7 +122,7 @@
       "genres": [
         {
           "id": 10,
-          "count": 645
+          "count": 650
         },
         {
           "id": 5,
@@ -169,7 +169,7 @@
           "count": 9
         }
       ],
-      "totalSets": 1647,
+      "totalSets": 1652,
       "totalMappers": 325,
       "top": [
         {
@@ -199,7 +199,7 @@
         {
           "userId": 10415491,
           "username": "Amasugi",
-          "count": 47,
+          "count": 48,
           "rank": 5
         },
         {
@@ -467,7 +467,7 @@
       ]
     }
   },
-  "updatedAt": "2026-11-28T17:01:08.220Z",
+  "updatedAt": "2026-11-29T05:31:04.808Z",
   "source": "osu!",
   "sourceUrl": "https://osu.ppy.sh/beatmapsets?q=ranked%3E%3D2026-01-01%20ranked%3C2027-01-01&s=ranked",
   "coverage": "Currently ranked mapsets with a 2026 ranked date (UTC). Each unique set counts once for its host in each native gamemode it contains. Guest difficulties are not separate set credits."
