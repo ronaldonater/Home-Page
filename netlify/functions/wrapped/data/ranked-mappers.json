@@ -1,28 +1,28 @@
 {
   "year": 2026,
-  "totalSets": 6564,
+  "totalSets": 6589,
   "modes": {
     "osu": {
       "genres": [
         {
           "id": 4,
-          "count": 645
+          "count": 648
         },
         {
           "id": 2,
-          "count": 254
+          "count": 256
         },
         {
           "id": 5,
-          "count": 835
+          "count": 838
         },
         {
           "id": 10,
-          "count": 822
+          "count": 826
         },
         {
           "id": 3,
-          "count": 235
+          "count": 236
         },
         {
           "id": 11,
@@ -30,7 +30,7 @@
         },
         {
           "id": 14,
-          "count": 22
+          "count": 23
         },
         {
           "id": 9,
@@ -53,8 +53,8 @@
           "count": 22
         }
       ],
-      "totalSets": 3174,
-      "totalMappers": 1093,
+      "totalSets": 3188,
+      "totalMappers": 1098,
       "top": [
         {
           "userId": 12693713,
@@ -122,15 +122,15 @@
       "genres": [
         {
           "id": 10,
-          "count": 664
+          "count": 666
         },
         {
           "id": 5,
-          "count": 360
+          "count": 362
         },
         {
           "id": 11,
-          "count": 112
+          "count": 113
         },
         {
           "id": 4,
@@ -138,7 +138,7 @@
         },
         {
           "id": 3,
-          "count": 88
+          "count": 89
         },
         {
           "id": 7,
@@ -146,7 +146,7 @@
         },
         {
           "id": 2,
-          "count": 117
+          "count": 118
         },
         {
           "id": 6,
@@ -169,7 +169,7 @@
           "count": 9
         }
       ],
-      "totalSets": 1677,
+      "totalSets": 1684,
       "totalMappers": 328,
       "top": [
         {
@@ -191,16 +191,16 @@
           "rank": 3
         },
         {
-          "userId": 15823344,
-          "username": "Ryxliee",
+          "userId": 10415491,
+          "username": "Amasugi",
           "count": 50,
           "rank": 4
         },
         {
-          "userId": 10415491,
-          "username": "Amasugi",
-          "count": 49,
-          "rank": 5
+          "userId": 15823344,
+          "username": "Ryxliee",
+          "count": 50,
+          "rank": 4
         },
         {
           "userId": 14947043,
@@ -211,7 +211,7 @@
         {
           "userId": 845733,
           "username": "Faputa",
-          "count": 38,
+          "count": 39,
           "rank": 7
         },
         {
@@ -358,7 +358,7 @@
         },
         {
           "id": 10,
-          "count": 625
+          "count": 626
         },
         {
           "id": 5,
@@ -366,11 +366,11 @@
         },
         {
           "id": 11,
-          "count": 38
+          "count": 39
         },
         {
           "id": 3,
-          "count": 85
+          "count": 86
         },
         {
           "id": 4,
@@ -382,7 +382,7 @@
         },
         {
           "id": 14,
-          "count": 18
+          "count": 19
         },
         {
           "id": 12,
@@ -401,8 +401,8 @@
           "count": 7
         }
       ],
-      "totalSets": 1264,
-      "totalMappers": 434,
+      "totalSets": 1268,
+      "totalMappers": 435,
       "top": [
         {
           "userId": 27834381,
@@ -425,14 +425,14 @@
         {
           "userId": 8647138,
           "username": "eZmmR",
-          "count": 19,
-          "rank": 4
+          "count": 20,
+          "rank": 3
         },
         {
           "userId": 6185083,
           "username": "menphiss",
           "count": 19,
-          "rank": 4
+          "rank": 5
         },
         {
           "userId": 23097320,
@@ -467,7 +467,7 @@
       ]
     }
   },
-  "updatedAt": "2026-12-04T17:14:33.557Z",
+  "updatedAt": "2026-12-05T17:33:50.062Z",
   "source": "osu!",
   "sourceUrl": "https://osu.ppy.sh/beatmapsets?q=ranked%3E%3D2026-01-01%20ranked%3C2027-01-01&s=ranked",
   "coverage": "Currently ranked mapsets with a 2026 ranked date (UTC). Each unique set counts once for its host in each native gamemode it contains. Guest difficulties are not separate set credits."
