@@ -1,12 +1,12 @@
 {
   "year": 2026,
-  "totalSets": 6502,
+  "totalSets": 6564,
   "modes": {
     "osu": {
       "genres": [
         {
           "id": 4,
-          "count": 635
+          "count": 645
         },
         {
           "id": 2,
@@ -14,19 +14,19 @@
         },
         {
           "id": 5,
-          "count": 824
+          "count": 835
         },
         {
           "id": 10,
-          "count": 809
+          "count": 822
         },
         {
           "id": 3,
-          "count": 232
+          "count": 235
         },
         {
           "id": 11,
-          "count": 223
+          "count": 224
         },
         {
           "id": 14,
@@ -38,7 +38,7 @@
         },
         {
           "id": 7,
-          "count": 14
+          "count": 15
         },
         {
           "id": 13,
@@ -53,8 +53,8 @@
           "count": 22
         }
       ],
-      "totalSets": 3135,
-      "totalMappers": 1088,
+      "totalSets": 3174,
+      "totalMappers": 1093,
       "top": [
         {
           "userId": 12693713,
@@ -93,16 +93,16 @@
           "rank": 5
         },
         {
+          "userId": 6149313,
+          "username": "Pata-Mon",
+          "count": 23,
+          "rank": 5
+        },
+        {
           "userId": 13650508,
           "username": "App",
           "count": 21,
-          "rank": 7
-        },
-        {
-          "userId": 6149313,
-          "username": "Pata-Mon",
-          "count": 21,
-          "rank": 7
+          "rank": 8
         },
         {
           "userId": 3807986,
@@ -111,9 +111,9 @@
           "rank": 9
         },
         {
-          "userId": 2800253,
-          "username": "fnayR",
-          "count": 16,
+          "userId": 10726630,
+          "username": "Smoke",
+          "count": 17,
           "rank": 10
         }
       ]
@@ -122,11 +122,11 @@
       "genres": [
         {
           "id": 10,
-          "count": 661
+          "count": 664
         },
         {
           "id": 5,
-          "count": 361
+          "count": 360
         },
         {
           "id": 11,
@@ -134,11 +134,11 @@
         },
         {
           "id": 4,
-          "count": 260
+          "count": 259
         },
         {
           "id": 3,
-          "count": 87
+          "count": 88
         },
         {
           "id": 7,
@@ -169,8 +169,8 @@
           "count": 9
         }
       ],
-      "totalSets": 1675,
-      "totalMappers": 327,
+      "totalSets": 1677,
+      "totalMappers": 328,
       "top": [
         {
           "userId": 35619347,
@@ -187,7 +187,7 @@
         {
           "userId": 13069714,
           "username": "Tachibana_",
-          "count": 53,
+          "count": 54,
           "rank": 3
         },
         {
@@ -250,7 +250,7 @@
         },
         {
           "id": 11,
-          "count": 38
+          "count": 39
         },
         {
           "id": 10,
@@ -285,7 +285,7 @@
           "count": 3
         }
       ],
-      "totalSets": 615,
+      "totalSets": 616,
       "totalMappers": 155,
       "top": [
         {
@@ -354,27 +354,27 @@
       "genres": [
         {
           "id": 2,
-          "count": 118
+          "count": 120
         },
         {
           "id": 10,
-          "count": 617
+          "count": 625
         },
         {
           "id": 5,
-          "count": 213
+          "count": 218
         },
         {
           "id": 11,
-          "count": 37
+          "count": 38
         },
         {
           "id": 3,
-          "count": 84
+          "count": 85
         },
         {
           "id": 4,
-          "count": 110
+          "count": 113
         },
         {
           "id": 9,
@@ -401,8 +401,8 @@
           "count": 7
         }
       ],
-      "totalSets": 1244,
-      "totalMappers": 432,
+      "totalSets": 1264,
+      "totalMappers": 434,
       "top": [
         {
           "userId": 27834381,
@@ -417,22 +417,22 @@
           "rank": 2
         },
         {
+          "userId": 29645291,
+          "username": "[TCD] Ena-suki",
+          "count": 20,
+          "rank": 3
+        },
+        {
           "userId": 8647138,
           "username": "eZmmR",
           "count": 19,
-          "rank": 3
+          "rank": 4
         },
         {
           "userId": 6185083,
           "username": "menphiss",
           "count": 19,
-          "rank": 3
-        },
-        {
-          "userId": 29645291,
-          "username": "[TCD] Ena-suki",
-          "count": 18,
-          "rank": 5
+          "rank": 4
         },
         {
           "userId": 23097320,
@@ -459,15 +459,15 @@
           "rank": 8
         },
         {
-          "userId": 11420336,
-          "username": "Savageeeee",
+          "userId": 32074763,
+          "username": "kartofle",
           "count": 15,
           "rank": 10
         }
       ]
     }
   },
-  "updatedAt": "2026-12-02T06:15:23.010Z",
+  "updatedAt": "2026-12-04T17:14:33.557Z",
   "source": "osu!",
   "sourceUrl": "https://osu.ppy.sh/beatmapsets?q=ranked%3E%3D2026-01-01%20ranked%3C2027-01-01&s=ranked",
   "coverage": "Currently ranked mapsets with a 2026 ranked date (UTC). Each unique set counts once for its host in each native gamemode it contains. Guest difficulties are not separate set credits."
