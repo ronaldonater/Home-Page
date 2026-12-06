@@ -38,6 +38,13 @@ export async function buildCloudflare({ root = projectRoot, output = resolve(roo
             }
         });
     }
+    // Wrapped imports this JSON module at runtime to display its version.
+    // Publish only that public field, keeping dependency/build metadata excluded.
+    const wrappedPackage = JSON.parse(await readFile(resolve(root, 'osu-wrapped/package.json'), 'utf8'));
+    if (typeof wrappedPackage.version !== 'string' || !wrappedPackage.version.trim()) {
+        throw new Error('Wrapped public version is missing.');
+    }
+    await writeFile(resolve(output, 'osu-wrapped/package.json'), JSON.stringify({ version: wrappedPackage.version }) + '\n');
     const rules = deploymentRules(await readFile(resolve(root, '_redirects'), 'utf8'));
     const redirects = [];
     for (const rule of rules) {

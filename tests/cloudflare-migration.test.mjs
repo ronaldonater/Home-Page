@@ -88,7 +88,7 @@ test('static build publishes only public assets and converts Netlify rewrites an
         for (const [name, value] of Object.entries({
             'index.html':'home', 'pages/dev.html':'developer', 'osu-wrapped/index.html':'wrapped',
             '.env':'SECRET=not-public', 'netlify/functions/private.mjs':'private backend',
-            'osu-wrapped/package.json':'private build manifest',
+            'osu-wrapped/package.json':JSON.stringify({version:'1.2.25',scripts:{private:'excluded'},dependencies:{private:'excluded'}}),
             '_redirects':'/dev.html /dev 301!\n/dev /pages/dev.html 200\n/osu-wrapped /osu-wrapped/ 301\n/api/test /.netlify/functions/test 200\n',
             'netlify.toml':'[[headers]]\nfor = "/osu-wrapped/*"\n[headers.values]\nX-Frame-Options = "DENY"\n'
         })) await writeFile(resolve(root, name), value);
@@ -97,7 +97,7 @@ test('static build publishes only public assets and converts Netlify rewrites an
         assert.equal(await readFile(resolve(output,'osu-wrapped/index.html'),'utf8'), 'wrapped');
         await assert.rejects(access(resolve(output,'.env')));
         await assert.rejects(access(resolve(output,'netlify')));
-        await assert.rejects(access(resolve(output,'osu-wrapped/package.json')));
+        assert.deepEqual(JSON.parse(await readFile(resolve(output,'osu-wrapped/package.json'),'utf8')), {version:'1.2.25'});
         const redirects = await readFile(resolve(output,'_redirects'),'utf8');
         assert(redirects.includes('/dev.html /dev 301'));
         assert(redirects.includes('/pages/dev.html /dev 301')); assert(!redirects.includes('200'));
