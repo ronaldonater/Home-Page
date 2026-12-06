@@ -2,5 +2,18 @@
   "name": "ronaldonater-site-functions",
   "private": true,
   "type": "module",
-  "dependencies": {"@neondatabase/serverless": "^1.0.2"}
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  },
+  "scripts": {
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "dev:cloudflare": "npm run build:cloudflare && wrangler dev",
+    "check:cloudflare": "npm run build:cloudflare && wrangler deploy --dry-run",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
+    "test:cloudflare": "node --test tests/cloudflare-migration.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0",
+    "smol-toml": "^1.4.2"
+  }
 }

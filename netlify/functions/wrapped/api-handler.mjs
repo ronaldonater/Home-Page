@@ -189,7 +189,7 @@ async function handleRequest(event,now){
   return {statusCode:200,headers:{'Content-Type':type,'Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'},body:bytes.toString('base64'),isBase64Encoded:true};
  }
  if(path==='/api/auth/login'){
-  if(!process.env.WRAPPED_OSU_CLIENT_ID||!process.env.WRAPPED_OSU_CLIENT_SECRET||!process.env.WRAPPED_OSU_REDIRECT_URI)return json(503,{error:'Login is not configured yet. Add the osu! OAuth environment variables in Netlify. You can explore the demo now.'});
+  if(!process.env.WRAPPED_OSU_CLIENT_ID||!process.env.WRAPPED_OSU_CLIENT_SECRET||!process.env.WRAPPED_OSU_REDIRECT_URI)return json(503,{error:'Login is not configured yet. Add the osu! OAuth environment variables in your hosting settings. You can explore the demo now.'});
   callbackUrl(process.env.WRAPPED_OSU_REDIRECT_URI);
   const state=randomBytes(24).toString('hex');const url=new URL('https://osu.ppy.sh/oauth/authorize');url.search=new URLSearchParams({client_id:process.env.WRAPPED_OSU_CLIENT_ID,redirect_uri:process.env.WRAPPED_OSU_REDIRECT_URI,response_type:'code',scope:'identify public',state}).toString();
   return redirect(url.toString(),[cookie('wrapped_state',seal({kind:'oauth-state',state,exp:Date.now()+600000}),600)]);

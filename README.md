@@ -1,6 +1,8 @@
 # Personal website
 
-Static personal site hosted on Netlify.
+Static personal site with Cloudflare Workers hosting support and a compatible Netlify deployment during migration.
+
+See [Cloudflare migration and deployment](docs/CLOUDFLARE-MIGRATION.md) for dashboard settings, runtime secrets, local preview, and domain cutover.
 
 ## Layout
 
@@ -14,7 +16,10 @@ Static personal site hosted on Netlify.
 - `assets/downloads/` - résumé
 - `docs/` - setup instructions and third-party notices
 - `archive/` - original website ZIP, preserved unchanged
-- `netlify/functions/` - server-side YouTube view counts and Steam playtime
+- `netlify/functions/` - shared backend handlers for public statistics and osu! Wrapped
+- `cloudflare/worker.mjs` - Cloudflare API routing, public-metrics caching, and rate limiting
+- `scripts/build-cloudflare.mjs` - public-only static asset build
+- `wrangler.jsonc` - Cloudflare Worker deployment configuration
 - `tests/` - automated checks
 
 `netlify.toml`, `_redirects`, and `index.html` stay at the root for deployment.
@@ -32,7 +37,10 @@ See [osu! playtime setup](docs/OSU-PLAYTIME-SETUP.md) for osu!standard hours.
 
 ## Preview and checks
 
-Run `npx netlify-cli dev` from this directory to preview clean URLs and functions.
+Run `npm run dev:cloudflare` to build and preview the complete Cloudflare site locally.
+Copy `.dev.vars.example` to `.dev.vars` for optional local/test secrets.
+Run `npm run check:cloudflare` for a deployment dry-run and `npm run test:cloudflare`
+for migration tests. Netlify remains available via `npx netlify-cli dev`.
 With VS Code Live Server, serve this directory as the root and open
 `/pages/social.html`, `/pages/dev.html`, `/pages/kpop.html`, or `/pages/osu-ahr.html` directly;
 Live Server does not process Netlify's clean-URL rules or functions.

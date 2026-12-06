@@ -1,6 +1,6 @@
 async function refreshSteamPlaytime() {
     try {
-        const response = await fetch('/.netlify/functions/steam-playtime', {
+        const response = await fetch('/api/steam-playtime', {
             signal: AbortSignal.timeout(10000)
         });
         if (!response.ok) return;

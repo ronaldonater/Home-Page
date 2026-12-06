@@ -24,7 +24,7 @@ let currentCoverPage = 1;
 
 async function refreshCoverViews(coversList) {
     try {
-        const response = await fetch('/.netlify/functions/youtube-views', {
+        const response = await fetch('/api/youtube-views', {
             signal: AbortSignal.timeout(10000)
         });
         if (!response.ok) return;

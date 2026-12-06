@@ -1,0 +1,11 @@
+# Copy to .dev.vars for local Cloudflare development. Never commit .dev.vars.
+YOUTUBE_API_KEY=
+STEAM_API_KEY=
+OSU_CLIENT_ID=
+OSU_CLIENT_SECRET=
+WRAPPED_OSU_CLIENT_ID=
+WRAPPED_OSU_CLIENT_SECRET=
+WRAPPED_OSU_REDIRECT_URI=http://localhost:8787/api/osu-wrapped/auth/callback
+WRAPPED_SESSION_SECRET=
+WRAPPED_DATABASE_URL=
+WRAPPED_CLUB_TRACKING_SECRET=

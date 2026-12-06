@@ -1,6 +1,6 @@
 async function refreshOsuPlaytime() {
     try {
-        const response = await fetch('/.netlify/functions/osu-playtime', {
+        const response = await fetch('/api/osu-playtime', {
             signal: AbortSignal.timeout(10000)
         });
         if (!response.ok) return;

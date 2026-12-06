@@ -19,3 +19,8 @@
 
 /kpop.html /kpop 301!
 /kpop /pages/kpop.html 200
+
+# Provider-neutral public metrics routes (also supported by Cloudflare Workers).
+/api/youtube-views /.netlify/functions/youtube-views 200
+/api/steam-playtime /.netlify/functions/steam-playtime 200
+/api/osu-playtime /.netlify/functions/osu-playtime 200
