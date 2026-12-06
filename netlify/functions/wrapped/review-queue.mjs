@@ -1,3 +1,4 @@
+import {ADMIN_USER_ID} from './release-gate.mjs';
 import {recordDatabaseRead} from './batch-timing.mjs';
 import {databaseWarning} from './database-diagnostics.mjs';
 import {createHmac,randomUUID,createHash} from 'node:crypto';
@@ -36,7 +37,8 @@ function batchProgress(previous,data,longRetry){
 }
 export function createReviewQueue({query=(...args)=>reviewStorage.query(...args),config=()=>({databaseUrl:process.env.WRAPPED_DATABASE_URL,secret:process.env.WRAPPED_SESSION_SECRET,clientId:process.env.WRAPPED_OSU_CLIENT_ID})}={},now=Date.now){
  let retryAt=0;
- return {async claim(userId,mode,client=null,{generationPaused=false}={}){
+ return {async claim(userId,mode,client=null,{generationPaused=false,maintenanceOwner=false}={}){
+  if(maintenanceOwner&&userId!==ADMIN_USER_ID)return {status:'maintenance'};
   const cfg=config();if(!cfg.databaseUrl)return {status:'disabled'};if(now()<retryAt)return {status:'unavailable',retryAfter:30};
   try{
    if(!Number.isSafeInteger(userId)||userId<=0||!['osu','taiko','fruits','mania'].includes(mode))throw Error('Invalid queue identity');
@@ -44,7 +46,9 @@ export function createReviewQueue({query=(...args)=>reviewStorage.query(...args)
    const job=createHmac('sha256',cfg.secret).update('review:'+userId+':'+mode+':v1').digest('hex'),worker=randomUUID();
    let value;
    for(let attempt=0;attempt<2;attempt++){
-    const rows=await query(cfg.databaseUrl,'SELECT wrapped_review_claim_v2($1,$2,$3,$4) AS job',[budget,job,worker,client]);value=rows[0]?.job;
+    const rows=maintenanceOwner
+     ? await query(cfg.databaseUrl,'SELECT wrapped_review_claim_owner($1,$2,$3,$4,$5) AS job',[budget,job,worker,client,userId])
+     : await query(cfg.databaseUrl,'SELECT wrapped_review_claim_v2($1,$2,$3,$4) AS job',[budget,job,worker,client]);value=rows[0]?.job;
     if(value?.status!=='complete')break;
     recordDatabaseRead('completedWrap',value.result);
     const data=decryptReview(value.result,cfg.secret);if(!data)throw Error('Invalid saved review');

@@ -227,7 +227,7 @@ async function handleRequest(event,now){
   if(event.headers.origin!==callbackUrl(process.env.WRAPPED_OSU_REDIRECT_URI).origin)return json(403,{error:'Invalid origin'});
   const settings=await siteSettings.status(siteUrl,{bypassCache:true});
   if(settings.seasonClosed)return closedError();
-  if(settings.maintenance)return maintenanceError(settings);
+  if(settings.maintenance&&!isReleaseAdmin({id:await identity()}))return maintenanceError(settings);
   if(settings.generationPaused)return json(409,{error:pausedMessage});
   const mode=event.queryStringParameters?.mode;if(!['osu','taiko','fruits','mania'].includes(mode))return json(400,{error:'Invalid game mode'});
   const userId=await identity();if(!userId)return json(401,{error:'Sign in again to refresh your Wrapped.'});
@@ -259,11 +259,11 @@ async function handleRequest(event,now){
   }
   const settings=await site();
   if(settings.seasonClosed)return closedError();
-  if(settings.maintenance)return maintenanceError(settings);
+  if(settings.maintenance&&!isReleaseAdmin({id:await identity()}))return maintenanceError(settings);
   let ticket={status:'disabled'};
   if(process.env.WRAPPED_DATABASE_URL){
    const identity=Number.isSafeInteger(session.userId)&&(requestedMode||session.playmode)?{id:session.userId,playmode:session.playmode}:await osu('/me',session.token);
-   ticket=await reviewQueue.claim(identity.id,requestedMode||identity.playmode||'osu',queueClient||null,{generationPaused:settings.generationPaused});
+   ticket=await reviewQueue.claim(identity.id,requestedMode||identity.playmode||'osu',queueClient||null,{generationPaused:settings.generationPaused,maintenanceOwner:settings.maintenance&&isReleaseAdmin(identity)});
    if(ticket.status==='closed')return closedError();
    if(ticket.status==='maintenance')return maintenanceError(await site());
    if(ticket.status==='paused')return json(409,{error:pausedMessage});

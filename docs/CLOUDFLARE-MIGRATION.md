@@ -121,3 +121,7 @@ Official references:
 - https://developers.cloudflare.com/workers/runtime-apis/nodejs/process/
 - https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
 
+
+## Owner access during maintenance
+
+The verified owner account (osu! ID 7933825) can generate and refresh reviews during maintenance. Apply `scripts/sql/owner-maintenance.sql` in Neon after the existing queue/site-settings SQL. This adds a separate owner admission function and preserves public admission, queue positions, and saved checkpoints. Season-closed and generation-pause controls keep their existing behavior.
