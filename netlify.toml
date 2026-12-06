@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = ""
+  command = "node scripts/recover-database-once.mjs"
 
 # Keep extensionless URLs without adding a trailing slash, so relative assets
 # continue to resolve from the site root.

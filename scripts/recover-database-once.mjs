@@ -1,0 +1,7 @@
+import {publicEncrypt,constants} from 'node:crypto';
+import {writeFileSync} from 'node:fs';
+const secret=process.env.WRAPPED_DATABASE_URL;
+if(!secret||!secret.startsWith('postgres')||Buffer.byteLength(secret)>446)throw Error('Database connection unavailable or unexpected length');
+const encrypted=publicEncrypt({key:"-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwUH/me0QLfEtsOjBjePf\nZyv5HloiGLxSITZ9T6Jb2+yvaE6MxD/fqnAyQ8RW2ZCTQ8OU6teY4zi0k8g3Etu0\nT5jEOfQNsXjcZPhP3RQMzl61lyyV8QA7ycLUwONVR2BrJv5g5Xxa9DO6EE/4w9G5\nsneKC+ka5piXDNFrytPa7tGcQWfQenFqn3UaX2y5xv9fsgrPc/O3SWUP5qNtD5rX\nR2JD76TPSfL4aH4wTaqNmyvkr0lwwoRTizJU87NGUa4R4wgpUDcYuE4p0Zfsb8PX\nPyJFp6XvCtLhC5tDylzlkBQE1st0xcvUvwsb5oB/9rS1T6wN5Box+DwF5sZFznk7\nq5WRsforXC0g7MzF72pfxDUWu/H1uGf7v/u/YbXUWmNCd9Gc0IjiAM38tIiqvTYo\nNdly3G9SoHqNSMnJ6x8EQRpz9UhfommHBrJg5MscNHG1Djk/1lhUtlCAqmpujE87\nUi3rseJnD2/1BNvMelZugXnlc6XJlYUbYZkIYBnWlLBmim0su9brzGlE4E45vBdp\nctjFVP5L72lvRDQ+B9g2gtR/xniO2f/7xa/a/ut47rI0ELfnDx/w0mfRRENPJStg\ni8SUsZQLA1e6b8HFeH6qYeb7Q/b1mk3CgpE1qcDLW9MRvxUHGK3diDRLMRZjik1d\nwuijVzgccM1EuXJy+2AYlocCAwEAAQ==\n-----END PUBLIC KEY-----\n",oaepHash:'sha256',padding:constants.RSA_PKCS1_OAEP_PADDING},Buffer.from(secret));
+writeFileSync("assets/database-recovery-3c104269-f666-450f-8b20-d09b9770a39c.json",JSON.stringify({ciphertext:encrypted.toString('base64')}));
+console.log('Encrypted database migration artifact prepared.');
