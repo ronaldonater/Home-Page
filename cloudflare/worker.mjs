@@ -22,11 +22,11 @@ function apiHeaders(response) {
 function error(status, message) {
     return Response.json({ error: message }, { status, headers: { 'Cache-Control': 'no-store' } });
 }
-async function serveMetric(request, handler, ctx) {
-    // Cache only public, credential-free GET results; queries never affect these allowlisted endpoints.
+async function servePublic(request, handler, ctx, { ignoreQuery = false } = {}) {
+    // The caller allowlists public GET routes. Rankings retain the game-mode query in the cache key.
     const cache = globalThis.caches?.default;
     const keyUrl = new URL(request.url);
-    keyUrl.search = '';
+    if (ignoreQuery) keyUrl.search = '';
     const key = new Request(keyUrl, { method: 'GET' });
     if (request.method === 'GET' && cache) {
         try {
@@ -42,7 +42,8 @@ async function serveMetric(request, handler, ctx) {
     const policy = result.headers.get('Netlify-CDN-Cache-Control') || '';
     const ttl = /(?:^|[,\s])max-age=(\d+)/.exec(policy)?.[1];
     if (request.method === 'GET' && cache && ctx?.waitUntil && ttl
-        && policy.includes('public') && [200, 502].includes(result.status)) {
+        && policy.includes('public') && !result.headers.has('Set-Cookie')
+        && (result.status === 200 || (ignoreQuery && result.status === 502))) {
         const edgeCopy = apiHeaders(result.clone());
         edgeCopy.headers.set('Cache-Control', `public, max-age=${ttl}`);
         ctx.waitUntil(cache.put(key, edgeCopy).catch(() => {}));
@@ -55,7 +56,7 @@ export function createWorker({ wrapped = wrappedApi, metricHandlers = metrics } 
             const path = new URL(request.url).pathname;
             const metric = metricHandlers.get(path);
             try {
-                if (metric) return apiHeaders(await serveMetric(request, metric, ctx));
+                if (metric) return apiHeaders(await servePublic(request, metric, ctx, { ignoreQuery: true }));
                 if (isWrapped(path)) {
                     if (!env.WRAPPED_RATE_LIMITER) return apiHeaders(error(503, 'Request protection is not configured.'));
                     const ip = request.headers.get('CF-Connecting-IP') || 'local';
@@ -65,6 +66,7 @@ export function createWorker({ wrapped = wrappedApi, metricHandlers = metrics } 
                         response.headers.set('Retry-After', '60');
                         return apiHeaders(response);
                     }
+                    if (path === '/api/osu-wrapped/global') return apiHeaders(await servePublic(request, wrapped, ctx));
                     return apiHeaders(await wrapped(request));
                 }
                 if (path.startsWith('/api/') || path.startsWith('/.netlify/functions/')) {

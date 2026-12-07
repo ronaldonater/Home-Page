@@ -280,3 +280,11 @@ html{scroll-behavior:smooth}#groups-view{scroll-margin-top:24px}
     height: 100%;
     object-fit: cover;
 }
+
+/* Concept-photo palettes: December 2026 collection updates. */
+[data-palette=everglow-purple]{--accent:#c6b1df;--ink:#f8f0ff;--paper:#655072}
+[data-palette=billlie-mystic-violet]{--accent:#c6afe0;--ink:#332341;--paper:#b9a1ce}
+[data-palette=mave-terracotta]{--accent:#efb18a;--ink:#fff5e9;--paper:#985434}
+[data-palette=pixy-teal]{--accent:#a1d4c8;--ink:#effbf5;--paper:#245b57}
+[data-palette=badvillain-denim]{--accent:#acc9e6;--ink:#122b43;--paper:#92aecb}
+.group-card:is([data-palette=everglow-purple],[data-palette=billlie-mystic-violet],[data-palette=mave-terracotta],[data-palette=pixy-teal],[data-palette=badvillain-denim]) .card-art{background:var(--paper)}

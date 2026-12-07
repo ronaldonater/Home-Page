@@ -134,7 +134,7 @@ async function handleRequest(event,now){
   admin=await verifyAdmin();
   if(!admin)return json(423,{error:'osu! Wrapped opens on November 29, 2026 at 00:00 UTC.',releaseAt:RELEASE_AT});
  }
- if(path==='/api/global'){const result=await globalStats(event.queryStringParameters?.mode||'osu');return json(result.statusCode,result.body,result.statusCode===200?{'Cache-Control':'public, max-age=300','Netlify-CDN-Cache-Control':'public, max-age=900'}:{});}
+ if(path==='/api/global'){const result=await globalStats(event.queryStringParameters?.mode||'osu');return json(result.statusCode,result.body,result.statusCode===200?{'Cache-Control':'public, max-age=300','Netlify-CDN-Cache-Control':result.body.stale?'public, max-age=60':'public, max-age=900'}:{});}
  if(path==='/api/replay'||path==='/api/global-replay'){
   const session=unseal(jar.wrapped_session||'');if(!sessionValid(session))return json(401,{error:'Sign in again to watch this replay.'});
   const id=event.queryStringParameters?.id;if(!/^[1-9]\d{0,15}$/.test(id||'') || !Number.isSafeInteger(Number(id)))return json(400,{error:'Invalid score ID'});

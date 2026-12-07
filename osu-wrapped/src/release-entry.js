@@ -15,7 +15,7 @@ function seasonClosed(){
   <h1>See you next time!</h1>
   <p>osu! Wrapped 2026 has concluded. Thank you to everyone who tried it and shared their Wrapped.</p>
   <p>This was the first web app I’ve shipped to an audience this size. I learned a lot, and if I make a 2027 edition, I hope to put those lessons to good use.</p>
-  <p>In the meantime, look forward to the official osu! Wrapped 2026!</p>
+  <p>Since this tool was taken down, osu! has released its own official Wrapped for 2026. Please go check it out!</p>
   <p>For the nerds, you can still run osu! Wrapped 2026 locally by cloning the <a class="release-repo-link" href="https://github.com/ronaldonater/osu-Wrapped">GitHub repository</a>.</p>
   <a class="release-admin" href="/api/osu-wrapped/auth/login">Admin sign-in</a>
  </section></main>`;
