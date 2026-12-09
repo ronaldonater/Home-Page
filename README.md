@@ -37,7 +37,7 @@ See [osu! playtime setup](docs/OSU-PLAYTIME-SETUP.md) for osu!standard hours.
 
 ## Preview and checks
 
-Run `npm run dev:cloudflare` to build and preview the complete Cloudflare site locally.
+Run `npm run dev:cloudflare` to build and preview the complete Cloudflare site locally. Source edits automatically rebuild the preview and refresh the browser; keep the terminal running.
 Copy `.dev.vars.example` to `.dev.vars` for optional local/test secrets.
 Run `npm run check:cloudflare` for a deployment dry-run and `npm run test:cloudflare`
 for migration tests. Netlify remains available via `npx netlify-cli dev`.

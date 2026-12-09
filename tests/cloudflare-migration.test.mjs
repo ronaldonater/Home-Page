@@ -102,6 +102,11 @@ test('static build publishes only public assets and converts Netlify rewrites an
         assert(redirects.includes('/dev.html /dev 301'));
         assert(redirects.includes('/pages/dev.html /dev 301')); assert(!redirects.includes('200'));
         assert((await readFile(resolve(output,'_headers'),'utf8')).includes('X-Frame-Options: DENY'));
+        await writeFile(resolve(root,'pages/dev.html'), 'updated developer');
+        await writeFile(resolve(output,'obsolete.txt'), 'old generated file');
+        await buildCloudflare({root,clean:false});
+        assert.equal(await readFile(resolve(output,'dev.html'),'utf8'), 'updated developer');
+        await assert.rejects(access(resolve(output,'obsolete.txt')));
         await assert.rejects(buildCloudflare({root,output:resolve(root,'pages')}), /Unsafe/);
     } finally { await rm(root,{recursive:true,force:true}); }
 });

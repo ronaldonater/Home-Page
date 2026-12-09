@@ -288,3 +288,11 @@ html{scroll-behavior:smooth}#groups-view{scroll-margin-top:24px}
 [data-palette=pixy-teal]{--accent:#a1d4c8;--ink:#effbf5;--paper:#245b57}
 [data-palette=badvillain-denim]{--accent:#acc9e6;--ink:#122b43;--paper:#92aecb}
 .group-card:is([data-palette=everglow-purple],[data-palette=billlie-mystic-violet],[data-palette=mave-terracotta],[data-palette=pixy-teal],[data-palette=badvillain-denim]) .card-art{background:var(--paper)}
+
+/* Additional concept-photo palettes. */
+[data-palette=kiiikiii-electric-blue]{--accent:#b7c9ff;--ink:#172849;--paper:#98b1e4}
+[data-palette=izna-lilac]{--accent:#ddc8ea;--ink:#45354c;--paper:#e4d7eb}
+[data-palette=classy-pink]{--accent:#f5accb;--ink:#4b2335;--paper:#efa6c0}
+[data-palette=dreamcatcher-black]{--accent:#c4ccd4;--ink:#f3f5f6;--paper:#101820}
+[data-palette=newjeans-denim]{--accent:#b9d1e2;--ink:#203549;--paper:#a8bac9}
+.group-card:is([data-palette=kiiikiii-electric-blue],[data-palette=izna-lilac],[data-palette=classy-pink],[data-palette=dreamcatcher-black],[data-palette=newjeans-denim]) .card-art{background:var(--paper)}

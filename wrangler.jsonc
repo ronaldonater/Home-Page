@@ -29,6 +29,20 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "build": {
+    "command": "node scripts/build-cloudflare.mjs",
+    "watch_dir": [
+      "assets",
+      "pages",
+      "images",
+      "osu-wrapped",
+      "index.html",
+      "robots.txt",
+      "sitemap.xml",
+      "_redirects",
+      "netlify.toml",
+      "scripts/build-cloudflare.mjs"
+    ]
   }
 }
-

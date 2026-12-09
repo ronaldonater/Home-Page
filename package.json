@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
-    "dev:cloudflare": "npm run build:cloudflare && wrangler dev",
+    "dev:cloudflare": "wrangler dev --live-reload",
     "check:cloudflare": "npm run build:cloudflare && wrangler deploy --dry-run",
     "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
     "test:cloudflare": "node --test tests/cloudflare-migration.test.mjs"

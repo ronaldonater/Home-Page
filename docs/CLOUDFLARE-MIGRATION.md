@@ -66,6 +66,8 @@ edge protection, not an exact globally synchronized quota.
 1. npm ci
 2. Copy .dev.vars.example to .dev.vars and fill local/test values if needed.
 3. npm run dev:cloudflare
+
+Keep this terminal running while editing. Wrangler watches the source HTML, CSS, JavaScript, images, and routing/build inputs, rebuilds the generated assets, and reloads open local preview pages automatically. Generated `.cloudflare` output is excluded from the source watch list to prevent rebuild loops. Restart only when changing environment variables or npm dependencies.
 4. Open http://localhost:8787
 
 Local secrets stay ignored by Git. Do not use production OAuth callback values

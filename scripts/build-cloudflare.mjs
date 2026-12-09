@@ -18,13 +18,14 @@ export function deploymentRules(text) {
             return { from, to, status: Number(rawStatus.replace('!', '')) };
         });
 }
-export async function buildCloudflare({ root = projectRoot, output = resolve(root, '.cloudflare/public') } = {}) {
+export async function buildCloudflare({ root = projectRoot, output = resolve(root, '.cloudflare/public'), clean = true } = {}) {
     root = resolve(root); output = resolve(output);
     // Only this dedicated generated directory may ever be cleared.
     if (output !== resolve(root, '.cloudflare/public')) throw new Error('Unsafe build output path.');
     await mkdir(dirname(output), { recursive: true });
-    await rm(output, { recursive: true, force: true });
+    if (clean) await rm(output, { recursive: true, force: true });
     await mkdir(output, { recursive: true });
+    const publishedFiles = new Set(['_headers', '_redirects', 'osu-wrapped/package.json'].map(name => resolve(output, name)));
     for (const name of publicRoots) {
         const from = resolve(root, name);
         try { await stat(from); } catch { continue; }
@@ -34,6 +35,7 @@ export async function buildCloudflare({ root = projectRoot, output = resolve(roo
                 if (disallowed(name)) return false;
                 const details = await import('node:fs/promises').then(fs => fs.lstat(path));
                 if (details.isSymbolicLink()) throw new Error('Symlinks are not allowed in public assets.');
+                if (details.isFile()) publishedFiles.add(resolve(output, relative(root, path)));
                 return true;
             }
         });
@@ -58,6 +60,7 @@ export async function buildCloudflare({ root = projectRoot, output = resolve(roo
             if (!inside(output, source) || !inside(output, destination)) throw new Error('Invalid rewrite path.');
             await mkdir(dirname(destination), { recursive: true });
             await cp(source, destination);
+            publishedFiles.add(destination);
             // Keep direct /pages URLs canonical too.
             if (!redirects.some(item => item.from === rule.to)) redirects.push({ from: rule.to, to: rule.from, status: 301 });
         } else if ([301, 302, 303, 307, 308].includes(rule.status)) redirects.push(rule);
@@ -74,6 +77,8 @@ export async function buildCloudflare({ root = projectRoot, output = resolve(roo
             const path = resolve(dir, entry.name);
             if (entry.isDirectory()) await inspect(path);
             else {
+                // Keep watched directories intact on Windows while removing obsolete output files.
+                if (!clean && !publishedFiles.has(path)) { await rm(path, { force: true }); continue; }
                 count++;
                 if ((await stat(path)).size > 25 * 1024 * 1024) throw new Error('Asset exceeds Cloudflare 25 MiB limit: ' + relative(output, path));
             }
@@ -84,7 +89,7 @@ export async function buildCloudflare({ root = projectRoot, output = resolve(roo
     return { output, count };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    const result = await buildCloudflare();
+    const result = await buildCloudflare({ clean: process.env.WRANGLER_COMMAND !== 'dev' });
     console.log(`Prepared ${result.count} public assets in .cloudflare/public.`);
 }
 

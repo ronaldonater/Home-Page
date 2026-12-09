@@ -373,7 +373,7 @@ function kpopMemberAge(birthday, today = new Date()) {
             const row = element('li', '', member.placeholder ? 'member-row member-placeholder' : 'member-row');
             const copy = element('div', '', 'member-copy');
             const name = element('h3', member.name, 'member-name');
-            const countries = { TH: 'Thailand', KR: 'South Korea', US: 'United States', AU: 'Australia', JP: 'Japan', TW: 'Taiwan', CN: 'China', HK: 'Hong Kong', ID: 'Indonesia', FR: 'France', SE: 'Sweden' };
+            const countries = { TH: 'Thailand', KR: 'South Korea', US: 'United States', AU: 'Australia', JP: 'Japan', TW: 'Taiwan', CN: 'China', HK: 'Hong Kong', ID: 'Indonesia', FR: 'France', VN: 'Vietnam', SE: 'Sweden' };
             if (countries[member.country]) {
                 const flag = document.createElement('img');
                 flag.className = 'member-flag';
@@ -399,7 +399,7 @@ function kpopMemberAge(birthday, today = new Date()) {
             if (member.positions?.length || member.former) {
                 const positions = element('div', '', 'member-positions');
                 positions.setAttribute('aria-label', 'Group positions');
-                if (member.former) positions.append(element('span', 'Former member', 'position-tag former-tag'));
+                if (member.former) positions.append(element('span', 'Former Member', 'position-tag former-tag'));
                 member.positions?.forEach(position => positions.append(element('span', position, 'position-tag')));
                 row.append(positions);
             }
