@@ -304,3 +304,11 @@ html{scroll-behavior:smooth}#groups-view{scroll-margin-top:24px}
 [data-palette=rescene-silver-lilac]{--accent:#ded9ef;--ink:#393545;--paper:#c5c0d3}
 [data-palette="9muses-silver"]{--accent:#dce1e7;--ink:#343940;--paper:#c3c7cc}
 .group-card:is([data-palette=aespa-aurora-purple],[data-palette=wonder-pearl-burgundy],[data-palette=limelight-champagne],[data-palette=rescene-silver-lilac],[data-palette="9muses-silver"]) .card-art{background:var(--paper)}
+
+/* Concept-photo palettes for BABYMONSTER, AtHeart, WJSN, GFRIEND and FIESTAR. */
+[data-palette=babymonster-black]{--accent:#ff9393;--ink:#fff0ed;--paper:#151315}
+[data-palette=atheart-sky]{--accent:#b5e4ed;--ink:#21414b;--paper:#afe0eb}
+[data-palette=wjsn-timberwolf]{--accent:#e5ddd3;--ink:#403b35;--paper:#d8d3cc}
+[data-palette=gfriend-cloud-dancer]{--accent:#e9dfd0;--ink:#423d37;--paper:#f0eee9}
+[data-palette=fiestar-ice-blue]{--accent:#c9ddec;--ink:#283b4e;--paper:#bfcfdf}
+.group-card:is([data-palette=babymonster-black],[data-palette=atheart-sky],[data-palette=wjsn-timberwolf],[data-palette=gfriend-cloud-dancer],[data-palette=fiestar-ice-blue]) .card-art{background:var(--paper)}
