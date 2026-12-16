@@ -113,6 +113,38 @@ function kpopMemberAge(birthday, today = new Date()) {
         if (className) node.className = className;
         return node;
     }
+    const countryLabels = { TH: 'Thailand', KR: 'South Korea', US: 'United States', AU: 'Australia', JP: 'Japan', TW: 'Taiwan', CN: 'China', HK: 'Hong Kong', ID: 'Indonesia', FR: 'France', PH: 'Philippines', VN: 'Vietnam', SE: 'Sweden' };
+    function nationalityFlag(country, showPlaceholder = false) {
+        const code = String(country || '').trim().toUpperCase();
+        if (countryLabels[code]) {
+            const flag = document.createElement('img');
+            flag.className = 'member-flag';
+            flag.src = `https://flagcdn.com/w40/${code.toLowerCase()}.png`;
+            flag.alt = countryLabels[code]; flag.title = countryLabels[code];
+            flag.width = 24; flag.height = 16; flag.loading = 'lazy';
+            return flag;
+        }
+        if (!showPlaceholder) return null;
+        const placeholder = element('span', '', 'member-flag nationality-placeholder');
+        placeholder.setAttribute('role', 'img');
+        placeholder.setAttribute('aria-label', 'Nationality not set');
+        placeholder.title = 'Nationality not set';
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 16'); svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.3'); svg.setAttribute('stroke-linejoin', 'round');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M5 14V2h13l-3 4 3 4H5'); svg.append(path); placeholder.append(svg);
+        return placeholder;
+    }
+    function soloistAge(artist) {
+        const age = element('div', '', 'soloist-age');
+        const value = element('strong', '—', 'soloist-age-value');
+        value.dataset.birthday = artist.birthday || '';
+        value.setAttribute('aria-label', 'Age not set');
+        age.append(element('span', 'AGE', 'soloist-age-label'), value);
+        return age;
+    }
     function portrait(item) {
         const fallback = element('span', item.name.slice(0, 1), 'portrait');
         fallback.setAttribute('aria-hidden', 'true');
@@ -222,7 +254,11 @@ function kpopMemberAge(birthday, today = new Date()) {
         const body = element('div', '', 'card-body');
         const heading = element('div', '', 'card-heading');
         const title = element('h3', group.name);
-        if (soloist) heading.append(title);
+        if (soloist) {
+            const identity = element('div', '', 'soloist-identity');
+            identity.append(title, nationalityFlag(group.country, true));
+            heading.append(identity, soloistAge(group));
+        }
         else {
             const link = element('a', '', 'group-card-link');
             link.href = `#${group.id}`;
@@ -373,18 +409,8 @@ function kpopMemberAge(birthday, today = new Date()) {
             const row = element('li', '', member.placeholder ? 'member-row member-placeholder' : 'member-row');
             const copy = element('div', '', 'member-copy');
             const name = element('h3', member.name, 'member-name');
-            const countries = { TH: 'Thailand', KR: 'South Korea', US: 'United States', AU: 'Australia', JP: 'Japan', TW: 'Taiwan', CN: 'China', HK: 'Hong Kong', ID: 'Indonesia', FR: 'France', PH: 'Philippines', VN: 'Vietnam', SE: 'Sweden' };
-            if (countries[member.country]) {
-                const flag = document.createElement('img');
-                flag.className = 'member-flag';
-                flag.src = `https://flagcdn.com/w40/${member.country.toLowerCase()}.png`;
-                flag.alt = countries[member.country];
-                flag.title = countries[member.country];
-                flag.width = 24;
-                flag.height = 16;
-                flag.loading = 'lazy';
-                name.append(flag);
-            }
+            const flag = nationalityFlag(member.country);
+            if (flag) name.append(flag);
             copy.append(name);
             if (member.note) copy.append(element('p', member.note));
             row.append(element('span', member.placeholder ? '—' : String(index + 1).padStart(2, '0'), 'rank'), portrait(member), copy);
@@ -428,11 +454,11 @@ function kpopMemberAge(birthday, today = new Date()) {
     }
     function refreshAges() {
         const today = new Date();
-        document.querySelectorAll('.member-age-value').forEach(label => {
+        document.querySelectorAll('.member-age-value, .soloist-age-value').forEach(label => {
             const age = kpopMemberAge(label.dataset.birthday, today);
-            label.textContent = String(age);
-            label.setAttribute('aria-label', `${age} years old`);
-            label.title = `Born ${label.dataset.birthday}`;
+            label.textContent = age === null ? '—' : String(age);
+            label.setAttribute('aria-label', age === null ? 'Age not set' : `${age} years old`);
+            label.title = age === null ? 'Birthday not set' : `Born ${label.dataset.birthday}`;
         });
     }
     // Use the visitor's local calendar; recalculate after midnight or returning to the tab.
@@ -442,6 +468,7 @@ function kpopMemberAge(birthday, today = new Date()) {
         setTimeout(() => { refreshAges(); scheduleAgeRefresh(); }, midnight - now + 100);
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAges(); });
+    refreshAges();
     scheduleAgeRefresh();
     window.addEventListener('hashchange', () => render(true));
     render();

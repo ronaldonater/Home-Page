@@ -312,3 +312,33 @@ html{scroll-behavior:smooth}#groups-view{scroll-margin-top:24px}
 [data-palette=gfriend-cloud-dancer]{--accent:#e9dfd0;--ink:#423d37;--paper:#f0eee9}
 [data-palette=fiestar-ice-blue]{--accent:#c9ddec;--ink:#283b4e;--paper:#bfcfdf}
 .group-card:is([data-palette=babymonster-black],[data-palette=atheart-sky],[data-palette=wjsn-timberwolf],[data-palette=gfriend-cloud-dancer],[data-palette=fiestar-ice-blue]) .card-art{background:var(--paper)}
+
+/* Red Velvet and KARA official-color-inspired card palettes. */
+[data-palette=redvelvet-pastel-coral]{--accent:#ffc0b8;--ink:#512e2c;--paper:#f5a09a}
+[data-palette=kara-pearl-peach]{--accent:#f8d1b8;--ink:#4b352a;--paper:#f4c6a6}
+.group-card:is([data-palette=redvelvet-pastel-coral],[data-palette=kara-pearl-peach]) .card-art{background:var(--paper)}
+
+/* Editable nationality and birthday details for solo artists. */
+.soloist-identity{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.soloist-identity h3{overflow-wrap:anywhere}
+.nationality-placeholder{display:inline-flex;align-items:center;justify-content:center;border:1px dashed #ffffff60;border-radius:2px;color:var(--accent);opacity:.8;box-sizing:border-box}
+.nationality-placeholder svg{display:block;width:22px;height:14px}
+.soloist-age{display:flex;align-items:center;gap:7px;flex-shrink:0;border-left:1px solid #ffffff25;padding-left:12px}
+.soloist-age-label{font-size:.5rem;letter-spacing:.12em;color:#ad9faa}
+.soloist-age-value{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:500;color:var(--accent)}
+
+/* Soloist palettes matched to their individual concept photos. */
+[data-palette="solo-bibi-mint"]{--accent:#b8d2c6;--ink:#293c34;--paper:#dce8df}
+[data-palette="solo-chuu-cornflower"]{--accent:#a9cbed;--ink:#253e57;--paper:#95b8d7}
+[data-palette="solo-iu-pearl"]{--accent:#dce1eb;--ink:#343c4c;--paper:#dce0e9}
+[data-palette="solo-jo-yuri-amber"]{--accent:#f5c184;--ink:#fff4df;--paper:#8b4e27}
+[data-palette="solo-alexa-mauve"]{--accent:#d8b4d0;--ink:#453143;--paper:#c5a6c1}
+[data-palette="solo-kwon-eunbi-crimson"]{--accent:#f3a2b4;--ink:#fff2f5;--paper:#9b324f}
+[data-palette="solo-lee-chaeyeon-mist-blue"]{--accent:#c2cfdf;--ink:#303d50;--paper:#bdcadc}
+[data-palette="solo-soojin-ruby"]{--accent:#edafba;--ink:#fff0f3;--paper:#843c4d}
+[data-palette="solo-sunmi-sage"]{--accent:#c3d0b9;--ink:#354134;--paper:#b7c3a7}
+[data-palette="solo-yena-honey"]{--accent:#f1cc92;--ink:#4c341e;--paper:#dba85e}
+[data-palette="solo-yeojin-glacier"]{--accent:#b4d3e0;--ink:#293f50;--paper:#a6c4d4}
+[data-palette="solo-yves-ice"]{--accent:#c4e2e1;--ink:#294244;--paper:#cce4e4}
+[data-palette="solo-jeong-eun-ji-sky"]{--accent:#bed8ed;--ink:#314455;--paper:#b5cee2}
+ .group-card[data-type="soloist"] .card-art{background:var(--paper)}

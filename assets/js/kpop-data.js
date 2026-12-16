@@ -5,6 +5,8 @@
 // status: "active", "inactive", or "disbanded"; omit for unassigned. Status is manually maintained.
 // Groups with equal hearts appear in the order you list them here.
 // Set type: "soloist" to include an artist in the Soloists filter.
+// Soloists: country is a two-letter code (e.g. "KR"); birthday is "YYYY-MM-DD".
+// Leave country/birthday empty for neutral nationality and age placeholders.
 // image: photo URL or /assets/images/file.jpg; imagePosition: optional crop, e.g. "center 30%".
 // logo: separate ranking-header logo image; logoPosition: optional crop.
 // favoriteSong: your favorite song title (groups and soloists).
@@ -220,6 +222,26 @@ window.kpopGroups = [
         ],
     },
     {
+        id: "red-velvet",
+        generation: 3,
+        status: "active",
+        name: "Red Velvet",
+        kprofiles: "https://kprofiles.com/red-velvet-members-profile/",
+        hearts: 4,
+        image: "/assets/images/kpop/red-velvet/group.jpg",
+        logo: "/assets/images/kpop/red-velvet/logo.jpg",
+        favoriteSong: "Psycho",
+        spotifyUrl: "https://open.spotify.com/track/3CYH422oy1cZNoo0GTG1TK",
+        members: [
+            {"name":"Joy","positions":["Lead Rapper","Sub-Vocalist"],"image":"/assets/images/kpop/red-velvet/joy.jpg","note":"","country":"KR","birthday":"1996-09-03"},
+            {"name":"Seulgi","positions":["Main Dancer","Lead Vocalist"],"image":"/assets/images/kpop/red-velvet/seulgi.jpg","note":"","country":"KR","birthday":"1994-02-10"},
+            {"name":"Wendy","positions":["Main Vocalist"],"image":"/assets/images/kpop/red-velvet/wendy.jpg","note":"","country":"KR","birthday":"1994-02-21"},
+            {"name":"Yeri","positions":["Sub-Vocalist","Sub-Rapper","Maknae"],"image":"/assets/images/kpop/red-velvet/yeri.jpg","note":"","country":"KR","birthday":"1999-03-05"},
+            {"name":"Irene","positions":["Leader","Main Rapper","Lead Dancer","Sub-Vocalist","Visual","Center"],"image":"/assets/images/kpop/red-velvet/irene.jpg","note":"","country":"KR","birthday":"1991-03-29"},
+        ],
+        palette: "redvelvet-pastel-coral",
+    },
+    {
         id: 'twice',
         generation: 3,
         status: "active",
@@ -314,7 +336,7 @@ window.kpopGroups = [
         favoriteSong: "I Like I Like",
         spotifyUrl: "https://open.spotify.com/track/48sk63wdGWu9g54gk7y992",
         members: [
-            {"name": "Jeewon (ZZONE)", "positions": ["Lead Vocalist", "Center"], "image": "/assets/images/kpop/cignature/jeewon.jpg", "note": "", "birthday": "1999-04-01", "country": "KR"},
+            {"name": "Jeewon", "positions": ["Lead Vocalist", "Center"], "image": "/assets/images/kpop/cignature/jeewon.jpg", "note": "", "birthday": "1999-04-01", "country": "KR"},
             {"name": "Chloe", "positions": ["Sub-Vocalist"], "image": "/assets/images/kpop/cignature/chloe.jpg", "note": "", "birthday": "2001-01-06", "country": "KR"},
             {"name": "Semi", "positions": ["Main Vocalist", "Main Dancer"], "image": "/assets/images/kpop/cignature/semi.jpg", "note": "", "birthday": "2002-04-10", "country": "KR"},
             {"name": "Chaesol", "positions": ["Lead Vocalist", "Visual"], "image": "/assets/images/kpop/cignature/chaesol.jpg", "note": "", "birthday": "1998-07-14", "country": "KR"},
@@ -754,15 +776,33 @@ window.kpopGroups = [
     },
     {
         id: "iu",
+        palette: "solo-iu-pearl",
         kprofiles: "https://kprofiles.com/iu-profile/",
         type: "soloist",
         name: "IU",
-        hearts: null,
-        image: "",
+        hearts: 2,
+        image: "/assets/images/kpop/soloists/iu.jpg",
         logo: "",
         favoriteSong: "Celebrity",
         spotifyUrl: "https://open.spotify.com/track/4RewTiGEGoO7FWNZUmp1f4",
         members: [],
+        country: "KR",
+        birthday: "1993-05-16",
+    },
+    {
+        id: "soojin",
+        palette: "solo-soojin-ruby",
+        name: "Soojin",
+        type: "soloist",
+        kprofiles: "https://kprofiles.com/soojin-g-idle-profile/",
+        hearts: 2,
+        image: "/assets/images/kpop/soloists/soojin.jpg",
+        logo: "",
+        favoriteSong: "BADITUDE",
+        spotifyUrl: "https://open.spotify.com/track/5cwvqvUg378HuUo5QRrU7B",
+        members: [],
+        country: "KR",
+        birthday: "1998-03-09",
     },
     {
         id: "hearts2hearts",
@@ -1091,6 +1131,28 @@ window.kpopGroups = [
         palette: "fiestar-ice-blue",
     },
     {
+        id: "kara",
+        generation: 2,
+        status: "active",
+        name: "KARA",
+        kprofiles: "https://kprofiles.com/kara-members-profile/",
+        hearts: 1,
+        image: "/assets/images/kpop/kara/group.jpg",
+        logo: "/assets/images/kpop/kara/logo.jpg",
+        favoriteSong: "Pretty Girl",
+        spotifyUrl: "https://open.spotify.com/track/5xSM5IyIs0Mz8h8VfPCZMH",
+        members: [
+            {"name":"Seungyeon","positions":["Main Vocalist"],"image":"/assets/images/kpop/kara/seungyeon.jpg","note":"","country":"KR","birthday":"1988-07-24"},
+            {"name":"Gyuri","positions":["Leader","Lead Vocalist","Visual"],"image":"/assets/images/kpop/kara/gyuri.jpg","note":"","country":"KR","birthday":"1988-05-21"},
+            {"name":"Youngji","positions":["Lead Rapper","Lead Dancer","Vocalist","Maknae"],"image":"/assets/images/kpop/kara/youngji.jpg","note":"","country":"KR","birthday":"1994-08-30"},
+            {"name":"Hara","positions":["Main Dancer","Vocalist","Visual"],"image":"/assets/images/kpop/kara/hara.jpg","note":"","memorial":{"years":"1991–2019","message":"Remembering Hara with love. Her voice, creativity, and individuality hold a lasting place in KARA's story and in the hearts of those who cherish her. Forever remembered."},"country":"KR","birthday":"1991-01-03"},
+            {"name":"Nicole","positions":["Lead Rapper","Lead Dancer","Vocalist"],"image":"/assets/images/kpop/kara/nicole.jpg","note":"","country":"KR","birthday":"1991-10-07"},
+            {"name":"Jiyoung","positions":["Vocalist"],"image":"/assets/images/kpop/kara/jiyoung.jpg","note":"","country":"KR","birthday":"1994-01-18"},
+            {"name":"Sunghee","positions":["Main Vocalist"],"image":"/assets/images/kpop/kara/sunghee.jpg","note":"","former":true,"country":"KR","birthday":"1989-05-17"},
+        ],
+        palette: "kara-pearl-peach",
+    },
+    {
         id: "9muses",
         palette: "9muses-silver",
         generation: 2,
@@ -1349,18 +1411,6 @@ window.kpopGroups = [
         ],
     },
     {
-        id: "jo-yuri",
-        kprofiles: "https://kprofiles.com/jo-yuri-izone-profile-facts/",
-        type: "soloist",
-        name: "Jo Yuri",
-        hearts: null,
-        image: "",
-        logo: "",
-        favoriteSong: "GLASSY",
-        spotifyUrl: "https://open.spotify.com/track/6PFfx4sEBWPuFqFB0mgX1D",
-        members: [],
-    },
-    {
         id: "artms",
         palette: "artms-blue",
         generation: 5,
@@ -1450,263 +1500,167 @@ window.kpopGroups = [
     },
     {
         id: "yena",
+        palette: "solo-yena-honey",
         kprofiles: "https://kprofiles.com/yena-ex-izone-profile/",
         name: "Yena",
         type: "soloist",
-        hearts: null,
-        image: "",
+        hearts: 5,
+        image: "/assets/images/kpop/soloists/yena.jpg",
         logo: "",
         favoriteSong: "Wicked Love",
         spotifyUrl: "https://open.spotify.com/track/7JduLib0OD7LheLRseXQWE",
         members: [],
+        country: "KR",
+        birthday: "1999-09-29",
     },
     {
         id: "yeojin",
+        palette: "solo-yeojin-glacier",
         kprofiles: "https://kprofiles.com/yeojin-loona-profile/",
         name: "YeoJin",
         type: "soloist",
-        hearts: null,
-        image: "",
+        hearts: 4,
+        image: "/assets/images/kpop/soloists/yeojin.jpeg",
         logo: "",
         favoriteSong: "Sugar talk",
         spotifyUrl: "https://open.spotify.com/track/1nKaeA6KSJzgzLBdbEMGST",
         members: [],
+        country: "KR",
+        birthday: "2002-11-11",
     },
     {
         id: "chuu",
+        palette: "solo-chuu-cornflower",
         kprofiles: "https://kprofiles.com/chuu-loona-profile-facts/",
         name: "Chuu",
         type: "soloist",
-        hearts: null,
-        image: "",
+        hearts: 5,
+        image: "/assets/images/kpop/soloists/chuu.jpg",
         logo: "",
         favoriteSong: "Strawberry Rush",
         spotifyUrl: "https://open.spotify.com/track/1gq1gf44tZ9cyTdlcyoJd1",
         members: [],
+        country: "KR",
+        birthday: "1999-10-20",
     },
     {
         id: "bibi",
+        palette: "solo-bibi-mint",
         kprofiles: "https://kprofiles.com/bibi-profile/",
         name: "BIBI",
         type: "soloist",
-        hearts: null,
-        image: "",
+        hearts: 1,
+        image: "/assets/images/kpop/soloists/bibi.jpg",
         logo: "",
         favoriteSong: "Lowlife Princess",
         spotifyUrl: "https://open.spotify.com/track/4EWws3G4ib3aLiKKsNZNXP",
         members: [],
+        country: "KR",
+        birthday: "1998-09-27",
     },
     {
         id: "lee-chaeyeon",
+        palette: "solo-lee-chaeyeon-mist-blue",
         kprofiles: "https://kprofiles.com/lee-chaeyeon-profile-facts/",
         name: "Lee Chaeyeon",
         type: "soloist",
-        hearts: null,
-        image: "",
+        hearts: 3,
+        image: "/assets/images/kpop/soloists/lee-chaeyeon.jpg",
         logo: "",
         favoriteSong: "KNOCK",
         spotifyUrl: "https://open.spotify.com/track/6KiEF5zqzHiFjzdm8gChz7",
         members: [],
-    },
-    {
-        id: "kwon-eunbi",
-        kprofiles: "https://kprofiles.com/kwon-eunbi-profile-facts/",
-        name: "Kwon Eunbi",
-        type: "soloist",
-        hearts: null,
-        image: "",
-        logo: "",
-        favoriteSong: "Hello Stranger",
-        spotifyUrl: "https://open.spotify.com/track/2rY9jItQLvMWImHZygEV3d",
-        members: [],
-    },
-    {
-        id: "sunmi",
-        kprofiles: "https://kprofiles.com/sunmi-profile-facts/",
-        name: "Sunmi",
-        type: "soloist",
-        hearts: null,
-        image: "",
-        logo: "",
-        favoriteSong: "Siren",
-        spotifyUrl: "https://open.spotify.com/track/0gEnVDMhKKjF1qXuvBwq91",
-        members: [],
-    },
-    {
-        id: "jeong-eun-ji",
-        kprofiles: "https://kprofiles.com/jeewon-cignature-profile/",
-        name: "zzone",
-        type: "soloist",
-        hearts: null,
-        image: "",
-        logo: "",
-        favoriteSong: "Devil's Jam",
-        spotifyUrl: "https://open.spotify.com/track/5MfaPoXwX2QJmBx3tJSTCg",
-        members: [],
+        country: "KR",
+        birthday: "2000-01-11",
     },
     {
         id: "alexa",
+        palette: "solo-alexa-mauve",
         kprofiles: "https://kprofiles.com/alexa-profile-facts/",
         name: "Kim Seri",
         type: "soloist",
-        hearts: null,
-        image: "",
+        hearts: 2,
+        image: "/assets/images/kpop/soloists/kim-seri.jpg",
         logo: "",
         favoriteSong: "Wonderland",
         spotifyUrl: "https://open.spotify.com/track/12gIiC7uS9fvSVTvu66YDO",
         members: [],
+        country: "US",
+        birthday: "1996-12-09",
     },
     {
-        id: "soojin",
-        name: "Soojin",
+        id: "kwon-eunbi",
+        palette: "solo-kwon-eunbi-crimson",
+        kprofiles: "https://kprofiles.com/kwon-eunbi-profile-facts/",
+        name: "Kwon Eunbi",
         type: "soloist",
-        kprofiles: "https://kprofiles.com/soojin-g-idle-profile/",
-        hearts: null,
-        image: "",
+        hearts: 2,
+        image: "/assets/images/kpop/soloists/kwon-eunbi.jpg",
         logo: "",
-        favoriteSong: "BADITUDE",
-        spotifyUrl: "https://open.spotify.com/track/5cwvqvUg378HuUo5QRrU7B",
+        favoriteSong: "Hello Stranger",
+        spotifyUrl: "https://open.spotify.com/track/2rY9jItQLvMWImHZygEV3d",
         members: [],
+        country: "KR",
+        birthday: "1995-09-27",
+    },
+    {
+        id: "jo-yuri",
+        palette: "solo-jo-yuri-amber",
+        kprofiles: "https://kprofiles.com/jo-yuri-izone-profile-facts/",
+        type: "soloist",
+        name: "Jo Yuri",
+        hearts: 2,
+        image: "/assets/images/kpop/soloists/jo-yuri.jpg",
+        logo: "",
+        favoriteSong: "GLASSY",
+        spotifyUrl: "https://open.spotify.com/track/6PFfx4sEBWPuFqFB0mgX1D",
+        members: [],
+        country: "KR",
+        birthday: "2001-10-22",
+    },
+    {
+        id: "sunmi",
+        palette: "solo-sunmi-sage",
+        kprofiles: "https://kprofiles.com/sunmi-profile-facts/",
+        name: "Sunmi",
+        type: "soloist",
+        hearts: 3,
+        image: "/assets/images/kpop/soloists/sunmi.jpg",
+        logo: "",
+        favoriteSong: "Siren",
+        spotifyUrl: "https://open.spotify.com/track/0gEnVDMhKKjF1qXuvBwq91",
+        members: [],
+        country: "KR",
+        birthday: "1992-05-02",
+    },
+    {
+        id: "jeong-eun-ji",
+        palette: "solo-jeong-eun-ji-sky",
+        kprofiles: "https://kprofiles.com/jeewon-cignature-profile/",
+        name: "zzone",
+        type: "soloist",
+        hearts: 5,
+        image: "/assets/images/kpop/soloists/zzone.jpg",
+        logo: "",
+        favoriteSong: "Devil's Jam",
+        spotifyUrl: "https://open.spotify.com/track/5MfaPoXwX2QJmBx3tJSTCg",
+        members: [],
+        country: "KR",
+        birthday: "1999-04-01",
     },
     {
         id: "yves",
+        palette: "solo-yves-ice",
         name: "Yves",
         type: "soloist",
-        kprofiles: "https://kprofiles.com/?s=Yves",
-        hearts: null,
-        image: "",
+        kprofiles: "https://kprofiles.com/yves-loona-profile/",
+        hearts: 4,
+        image: "/assets/images/kpop/soloists/yves.jpg",
         logo: "",
         favoriteSong: "Polaroid",
         spotifyUrl: "https://open.spotify.com/track/55iomGptxGNCATEVvwqKB5",
         members: [],
-    },
-    {
-        "id": "red-velvet",
-        generation: 3,
-        status: "active",
-        "name": "Red Velvet",
-        "kprofiles": "https://kprofiles.com/red-velvet-members-profile/",
-        "hearts": null,
-        "image": "",
-        "logo": "",
-        "favoriteSong": "Psycho",
-        spotifyUrl: "https://open.spotify.com/track/3CYH422oy1cZNoo0GTG1TK",
-        "members": [
-            {
-                "name": "Irene",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Seulgi",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Wendy",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Joy",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Yeri",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            }
-        ]
-    },
-    {
-        "id": "kara",
-        generation: 2,
-        status: "active",
-        "name": "KARA",
-        "kprofiles": "https://kprofiles.com/kara-members-profile/",
-        "hearts": null,
-        "image": "",
-        "logo": "",
-        "favoriteSong": "Pretty Girl",
-        spotifyUrl: "https://open.spotify.com/track/5xSM5IyIs0Mz8h8VfPCZMH",
-        "members": [
-            {
-                "name": "Gyuri",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Seungyeon",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Nicole",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Jiyoung",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Youngji",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": ""
-            },
-            {
-                "name": "Hara",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": "",
-                "memorial": {
-                    "years": "1991–2019",
-                    "message": "Remembering Hara with love. Her voice, creativity, and individuality hold a lasting place in KARA's story and in the hearts of those who cherish her. Forever remembered."
-                }
-            },
-            {
-                "name": "Sunghee",
-                "positions": [
-                    "Position"
-                ],
-                "image": "",
-                "note": "",
-                "former": true
-            }
-        ]
+        country: "KR",
+        birthday: "1997-05-24",
     },
 ];
