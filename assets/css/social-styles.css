@@ -946,13 +946,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid #ffcfaf; outline-offs
     .bottom-section { grid-template-columns: minmax(0, 1fr); }
     .profile-overview { margin-bottom: 1.5rem; }
 }
-@media (max-width: 365px) {
-    .social-links-grid { grid-template-columns: 1fr; }
-}
 @media (max-width: 465px) {
+    .social-links-grid { padding: .75rem; gap: .625rem; }
+    .social-link {
+        min-height: 52px;
+        padding: .75rem clamp(8px, 10vw - 27px, 14px);
+        gap: .5rem;
+        font-size: .85rem;
+        border-radius: 12px;
+    }
     .social-link::after { display: none; }
-    .social-link { font-size: .8rem; padding-inline: .4rem; gap: .4rem; }
-    .social-links-grid { padding: .8rem; }
+}
+@media (max-width: 374px) {
+    .social-link { font-size: .8rem; gap: .375rem; }
+}
+@media (max-width: 359px) {
+    .social-link { flex-direction: column; justify-content: center; padding-inline: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .sakura-petal { display: none; }
