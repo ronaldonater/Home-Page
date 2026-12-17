@@ -144,10 +144,12 @@ body {
 
 .banner-section {
     position: relative;
-    height: 250px;
+    display: grid;
 }
 
 .banner-image {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     background: linear-gradient(135deg, rgba(139, 108, 100, 1) 0%, rgba(128, 78, 77, 1) 100%);
@@ -158,10 +160,8 @@ body {
 }
 
 .profile-content {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    z-index: 1;
     background: linear-gradient(to top, rgba(26, 26, 46, 0.95), transparent);
     padding: 2rem;
     display: flex;
@@ -189,6 +189,7 @@ body {
 }
 
 .profile-name {
+    margin-top: 0;
     font-size: 2.5rem;
     font-weight: 700;
     color: #ffffff;
@@ -343,7 +344,6 @@ body {
 }
 
 .content-box:hover {
-    transform: translateY(-5px);
     box-shadow: 0 15px 50px rgba(128, 78, 77, 1);
 }
 
@@ -745,12 +745,12 @@ body.concert-dialog-open { overflow: hidden; }
     .banner-section {
         height: auto;
         min-height: 300px;
-        padding-bottom: 2rem;
+        padding-bottom: 0;
     }
     
     .profile-content {
-        position: static;
-        background: rgba(26, 26, 46, 0.95);
+        position: relative;
+        background: linear-gradient(to top, #1a1a2ef2 45%, transparent);
         padding: 2rem 1rem;
         display: flex;
         flex-direction: column;
@@ -895,3 +895,66 @@ body.concert-dialog-open { overflow: hidden; }
 
 /* Navigation links remain crawlable and retain their button appearance. */
 .nav-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+.blossoms {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(23%, 300px);
+    pointer-events: none;
+    opacity: .85;
+}
+
+.profile-info { min-width: 0; }
+.detail-value img { vertical-align: middle; object-fit: contain; }
+.social-link::after {
+    content: "";
+    margin-left: auto;
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    opacity: .65;
+    clip-path: polygon(12% 0,100% 0,100% 88%,86% 88%,86% 24%,10% 100%,0 90%,76% 14%,12% 14%);
+}
+.social-link:hover::after { opacity: 1; }
+a:focus-visible, button:focus-visible { outline: 2px solid #ffcfaf; outline-offset: 3px; }
+.concert-pagination { gap: .5rem; }
+
+@media (min-width: 769px) and (max-width: 1240px) {
+    .profile-details { padding-right: 22%; gap: 1rem 1.5rem; }
+    .social-links-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+    .social-link { gap: .6rem; padding: 1rem .8rem; font-size: .9rem; }
+}
+@media (min-width: 769px) and (max-width: 990px) {
+    .social-link::after { display: none; }
+    .social-link { flex-direction: column; }
+    .bottom-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .content-box { padding: 1.25rem; }
+}
+@media (min-width: 769px) and (max-width: 1177px) {
+    .content-box:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+    .blossoms { width: min(32%, 160px); opacity: .7; }
+    .profile-content { backdrop-filter: none; }
+    .profile-name { font-size: clamp(1.65rem, 8vw, 2.2rem); }
+    .social-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .social-link { gap: .55rem; padding: .9rem .65rem; font-size: .86rem; }
+    .social-link svg, .social-link img { width: 20px; height: 20px; }
+    .content-box { min-width: 0; padding: 1rem; }
+    .covers-list, .concert-list { min-height: 0; }
+    .bottom-section { grid-template-columns: minmax(0, 1fr); }
+    .profile-overview { margin-bottom: 1.5rem; }
+}
+@media (max-width: 365px) {
+    .social-links-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 465px) {
+    .social-link::after { display: none; }
+    .social-link { font-size: .8rem; padding-inline: .4rem; gap: .4rem; }
+    .social-links-grid { padding: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sakura-petal { display: none; }
+    .fade-in, .concert-item, .cover-item { opacity: 1 !important; animation: none; transform: none !important; transition: none !important; }
+}

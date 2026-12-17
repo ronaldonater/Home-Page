@@ -492,57 +492,6 @@ let currentPage = 1;
 
 // Social page animations and interactions
 document.addEventListener('DOMContentLoaded', () => {
-    // Add staggered fade-in animation to elements
-    const fadeElements = document.querySelectorAll('.fade-in');
-    fadeElements.forEach((element, index) => {
-        element.style.animationDelay = `${index * 0.2}s`;
-    });
-    
-    // Add typing effect to profile name
-    const profileName = document.querySelector('.profile-name');
-    if (profileName) {
-        const originalText = profileName.textContent;
-        profileName.textContent = '';
-        
-        let i = 0;
-        const typeWriter = () => {
-            if (i < originalText.length) {
-                profileName.textContent += originalText.charAt(i);
-                i++;
-                setTimeout(typeWriter, 100);
-            }
-        };
-        
-        // Start typing effect after a delay
-        setTimeout(typeWriter, 1000);
-    }
-    
-    // Add hover effects to social links
-    const socialLinks = document.querySelectorAll('.social-link');
-    socialLinks.forEach(link => {
-        link.addEventListener('mouseenter', () => {
-            link.style.transform = 'translateY(-5px) scale(1.02)';
-        });
-        
-        link.addEventListener('mouseleave', () => {
-            link.style.transform = 'translateY(-3px) scale(1)';
-        });
-    });
-    
-    // Add click animations to content boxes
-    const contentBoxes = document.querySelectorAll('.content-box');
-    contentBoxes.forEach(box => {
-        box.addEventListener('click', (e) => {
-            // Don't trigger if clicking on a button or any element inside a pagination control
-            if (e.target.closest('button, a')) return;
-            
-            box.style.transform = 'scale(0.98)';
-            setTimeout(() => {
-                box.style.transform = '';
-            }, 100);
-        });
-    });
-    
     // Add sparkle effect on hover for interest tags
     const interestTags = document.querySelectorAll('.interest-tag, .hobby-tag');
     interestTags.forEach(tag => {
@@ -553,6 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Sparkle effect function
     function createSparkle(element) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const sparkle = document.createElement('span');
         sparkle.setAttribute('aria-hidden', 'true');
         sparkle.style.position = 'absolute';
@@ -744,43 +694,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderConcerts();
     }
 
-    // Add parallax effect to sakura petals based on mouse movement
-    let mouseX = 0;
-    let mouseY = 0;
-    
-    document.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth) * 100;
-        mouseY = (e.clientY / window.innerHeight) * 100;
-        
-        const petals = document.querySelectorAll('.sakura-petal');
-        petals.forEach((petal, index) => {
-            const speed = (index + 1) * 0.02;
-            const x = (mouseX - 50) * speed;
-            const y = (mouseY - 50) * speed;
-            
-            petal.style.transform += ` translate(${x}px, ${y}px)`;
-        });
-    });
-    
-    // Add intersection observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-    
-    // Observe all content boxes
-    contentBoxes.forEach(box => {
-        observer.observe(box);
-    });
 });
 
 // Console easter egg
