@@ -342,3 +342,64 @@ html{scroll-behavior:smooth}#groups-view{scroll-margin-top:24px}
 [data-palette="solo-yves-ice"]{--accent:#c4e2e1;--ink:#294244;--paper:#cce4e4}
 [data-palette="solo-jeong-eun-ji-sky"]{--accent:#bed8ed;--ink:#314455;--paper:#b5cee2}
  .group-card[data-type="soloist"] .card-art{background:var(--paper)}
+
+/* Collection header and record sleeve */
+.hero-copy .eyebrow { color: #f1afc3; }
+.hero-copy .live-dot {
+    width: 3px;
+    height: 10px;
+    margin: 0 10px;
+    border-radius: 2px;
+    box-shadow: -10px 0 0 -1px, -5px 0, 0 -3px, 0 3px, 5px 0, 10px 0 0 -1px;
+}
+.collection-link {
+    gap: 24px;
+    padding: 13px 21px;
+    border: 0;
+    border-radius: 100px;
+    color: #311d26;
+    background: #f1afc3;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.collection-link span { color: inherit; line-height: 1; }
+.collection-link:hover { background: #ffd0df; }
+.hero-art {
+    background: radial-gradient(ellipse closest-side, #ee86ac26, transparent);
+}
+.hero-art .record {
+    background:
+        repeating-conic-gradient(from 25deg, transparent 0deg 72deg, #ffd6eb1c 92deg, transparent 125deg 180deg),
+        repeating-radial-gradient(circle, #29232a 0 1px, #100f13 2px 4px);
+    box-shadow: 0 18px 40px #0008, 0 0 60px #e78cb520, inset 0 0 0 5px #120f14;
+}
+.record-label { box-shadow: 0 0 0 5px #100e13, 0 0 0 6px #ffffff29; }
+.hero-art .ticket {
+    background: #f5e4c9;
+    border-top: 6px solid #eda8bf;
+    border-radius: 6px;
+}
+.ticket > span:last-of-type {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #963451;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #50372d66;
+}
+.hero-art .ticket .platform-symbol, .hero-art .ticket .text-symbol { font-size: .9rem; line-height: 1; }
+.construction-notice { border-color: #f1afc32e; border-left-color: #f1afc3; background: #f1afc308; }
+.construction-badge { color: #f1afc3; }
+@media (prefers-reduced-motion: no-preference) {
+    .collection-link, .collection-link > span { transition: transform .25s ease, background-color .25s; }
+    .collection-link:hover { transform: translateY(-2px); }
+    .collection-link:hover > span { transform: translate(2px, 2px); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+    .hero-art .orbit { width: 360px; height: 360px; }
+    .hero-art .orbit-two { width: 388px; height: 388px; }
+}
+@media (max-width: 700px) {
+    .hero-art .ticket .platform-symbol, .hero-art .ticket .text-symbol { font-size: .72rem; }
+    .ticket > span:last-of-type { padding-bottom: 8px; gap: 3px; }
+}
