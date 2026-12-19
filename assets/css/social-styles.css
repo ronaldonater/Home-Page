@@ -907,6 +907,12 @@ body.concert-dialog-open { overflow: hidden; }
 
 .profile-info { min-width: 0; }
 .detail-value img { vertical-align: middle; object-fit: contain; }
+.flag-emoji { display: none; }
+
+@media (max-width: 768px) {
+    .profile-flags img { display: none; }
+    .flag-emoji { display: inline; font-size: 1.2em; line-height: 1; }
+}
 .social-link::after {
     content: "";
     margin-left: auto;
