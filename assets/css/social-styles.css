@@ -926,8 +926,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #ffcfaf; outline-offs
     .social-link { gap: .6rem; padding: 1rem .8rem; font-size: .9rem; }
 }
 @media (min-width: 769px) and (max-width: 990px) {
-    .social-link::after { display: none; }
-    .social-link { flex-direction: column; }
+    .social-links-grid { padding-inline: .75rem; }
     .bottom-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .content-box { padding: 1.25rem; }
 }
@@ -950,18 +949,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid #ffcfaf; outline-offs
     .social-links-grid { padding: .75rem; gap: .625rem; }
     .social-link {
         min-height: 52px;
-        padding: .75rem clamp(8px, 10vw - 27px, 14px);
-        gap: .5rem;
+        padding: .75rem .5rem;
+        gap: .375rem;
         font-size: .85rem;
         border-radius: 12px;
     }
-    .social-link::after { display: none; }
+    .social-link::after { width: 10px; height: 10px; flex-shrink: 0; }
 }
 @media (max-width: 374px) {
-    .social-link { font-size: .8rem; gap: .375rem; }
+    .social-link { font-size: .8rem; }
 }
-@media (max-width: 359px) {
-    .social-link { flex-direction: column; justify-content: center; padding-inline: .25rem; }
+@media (max-width: 465px), (min-width: 769px) and (max-width: 990px) {
+    .social-link { position: relative; flex-direction: column; justify-content: center; padding-inline: .25rem; }
+    .social-link::after { position: absolute; top: .5rem; right: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .sakura-petal { display: none; }
